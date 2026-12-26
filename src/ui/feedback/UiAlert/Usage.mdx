@@ -1,0 +1,52 @@
+# Usage
+
+### Public
+
+```ts
+import { UiAlert } from "nordmann-ui"
+```
+
+### Internal
+
+```ts
+import UiAlert from "../../feedback/UiAlert"
+```
+
+### Usage
+
+- Уведомление, например об успешном или неуспешном запросе на сервер
+- Цвет и иконка зависят от `type`. Скринридер читает только текст, поэтому смысл должен быть понятен и без них
+- Внешних отступов у уведомления нет, их задаёт приложение
+
+Пропсы:
+
+- `children` — текст
+- `type` — `success` | `info` | `warning` | `error`, по умолчанию `info`
+- `variant` — вид:
+  - `light` (по умолчанию) — светлая заливка
+  - `outline` — рамка
+  - `filled` — яркая заливка
+- `opened` — показано ли уведомление, по умолчанию `true`
+- `onClose` — вызывается по клику на крестик. Без него крестика нет
+- `className` — дополнительный класс, например для отступов
+
+```tsx
+import { useState } from "react"
+import { UiAlert, UiButton } from "nordmann-ui"
+
+const SectionStarter: React.FC = () => {
+  const [opened, setOpened] = useState(false)
+
+  return (
+    <>
+      <UiAlert>Это уведомление нельзя закрыть</UiAlert>
+
+      <UiAlert type="success" opened={opened} onClose={() => setOpened(false)}>
+        Сохранено
+      </UiAlert>
+
+      <UiButton onClick={() => setOpened(true)}>Save</UiButton>
+    </>
+  )
+}
+```

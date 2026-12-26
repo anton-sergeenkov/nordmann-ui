@@ -1,0 +1,44 @@
+/* Серый круг с иконкой */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 24px; /* размер иконки: иконки Phosphor по умолчанию 1em */
+  color: var(--color-gray-80);
+  background-color: var(--color-gray-30);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+/* data-expanded ставит Mantine на кнопку, пока меню открыто */
+.button:hover,
+.button[data-expanded] {
+  background-color: var(--color-gray-35);
+}
+.button:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/***************************************************
+DROPDOWN
+Классы Mantine Menu (dropdown, item).
+Вид списка и пунктов — общий с UiNavDropdown (ui/shared/dropdown)
+/***************************************************/
+.dropdown {
+  min-width: 160px;
+  padding: 6px;
+}
+
+.item {
+  font-size: 14px;
+}
+/* focus — выбор стрелками */
+.item:hover,
+.item:focus {
+  background-color: var(--color-gray-10);
+}

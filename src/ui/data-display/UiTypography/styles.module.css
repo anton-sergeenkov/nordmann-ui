@@ -1,0 +1,69 @@
+/***************************************************
+TAGS
+Насыщенность задаётся здесь, семейство шрифта — от приложения (класс на <html>)
+/***************************************************/
+.h1,
+.h2,
+.h3 {
+  margin: 0 0 var(--spacing-blocks);
+}
+
+.h1 {
+  font-size: 25px;
+  font-weight: 300;
+}
+
+.h2 {
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.h3 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.p {
+  margin: 0;
+  padding: var(--spacing-small) 0;
+}
+
+/* После тегов: убирает их отступы */
+.noSpacing {
+  margin: 0;
+  padding: 0;
+}
+
+/***************************************************
+THEME
+/***************************************************/
+.item--dark {
+  color: var(--color-black-lighter);
+}
+.item--gray {
+  color: var(--color-gray-80);
+}
+
+/* Градиент: текст прозрачный, сквозь него виден фон тега */
+.item--blue-lightblue,
+.item--green-blue,
+.item--darkblue-violet {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.item--blue-lightblue {
+  background-image: linear-gradient(to left, #5530ff, #66a6ff);
+}
+.item--green-blue {
+  background-image: linear-gradient(to right, #42d392, #66a6ff, #5530ff);
+}
+.item--darkblue-violet {
+  background-image: linear-gradient(
+    to left,
+    #162454,
+    #533389,
+    #0a9ed8,
+    #7a359f
+  );
+}

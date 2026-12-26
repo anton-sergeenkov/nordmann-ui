@@ -1,0 +1,62 @@
+/***************************************************
+CHEVRON
+Вид кнопки — общие стили пилюли (ui/shared/pill)
+/***************************************************/
+
+/* 0.875em от шрифта кнопки: 12px у sm, 14px у md */
+.chevron {
+  flex-shrink: 0;
+  margin-right: -4px;
+  font-size: 0.875em;
+  transition: transform 0.15s;
+}
+/* data-expanded ставит Mantine на кнопку, пока меню открыто */
+[data-expanded] > .chevron {
+  transform: rotate(180deg);
+}
+
+/***************************************************
+DROPDOWN
+Классы Mantine Menu (dropdown, item, itemSection).
+Вид списка и пунктов — общий с UiOptions и UiSelect (ui/shared/dropdown)
+/***************************************************/
+.dropdown {
+  min-width: 220px;
+  padding: 6px;
+}
+
+/* focus — выбор стрелками */
+.item:not([data-disabled]):hover,
+.item:not([data-disabled]):focus {
+  background-color: var(--color-gray-10);
+}
+
+/* Текущая страница (type="routes") */
+.item[aria-current="page"] {
+  color: var(--color-violet-blue-light);
+}
+
+/* Иконка слева: 1.2em — высота строки пункта, цвет — как у текста */
+.itemSection[data-position="left"] {
+  margin: 0 10px 0 0;
+  font-size: 1.2em;
+}
+.icon {
+  display: inline-flex;
+}
+
+/* Значок типа файла справа */
+.itemSection[data-position="right"] {
+  margin: 0 0 0 16px;
+}
+/* Буквы темнее, чем --color-gray-80: на сером фоне ему не хватает контраста */
+.badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #666666;
+  background-color: var(--color-gray-30);
+}

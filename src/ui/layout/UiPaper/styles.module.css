@@ -1,0 +1,12 @@
+.container {
+  overflow: auto;
+  border-radius: var(--border-radius);
+  background-color: var(--color-white);
+}
+
+.containerPadding {
+  padding: 40px;
+}
+.containerShadow {
+  box-shadow: var(--box-shadow);
+}

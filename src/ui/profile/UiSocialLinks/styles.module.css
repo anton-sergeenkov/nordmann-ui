@@ -1,0 +1,72 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Иконка Phosphor — 1em: размер задаёт font-size. Цвета круга — в THEME */
+.link {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid;
+  border-radius: 50%;
+  font-size: 20px;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.link:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+.icon {
+  display: inline-flex;
+}
+
+/* Картинка src — во весь круг */
+.linkImage {
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  /* И под рамкой: иначе квадрат картинки меньше круга
+     и скругление срезает его стороны */
+  background-origin: border-box;
+}
+
+/***************************************************
+THEME
+/***************************************************/
+
+/* basic — белые круги с серой рамкой, для светлого фона */
+.item--basic .link {
+  border-color: #d1d1d1;
+  color: var(--color-black-lighter);
+  background-color: var(--color-white);
+}
+.item--basic .linkImage {
+  border-color: var(--color-gray-30);
+}
+.item--basic .link:hover {
+  border-color: var(--color-gray-80);
+  background-color: var(--color-gray-30);
+}
+
+/* light — белые иконки в тонких светлых кругах, для тёмного фона */
+.item--light {
+  gap: 12px;
+}
+.item--light .link {
+  width: 44px;
+  height: 44px;
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--color-white);
+  background-color: transparent;
+}
+.item--light .link:hover {
+  border-color: var(--color-white);
+  background-color: var(--color-white-opacity-1);
+}

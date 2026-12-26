@@ -1,0 +1,17 @@
+// Импорт картинки в Next.js — объект: import image from "./image.svg".
+// В Vite и других сборщиках это строка, поэтому компоненты принимают и её
+export interface IStaticImageData {
+  src: string
+  height: number
+  width: number
+  blurDataURL?: string
+  blurWidth?: number
+  blurHeight?: number
+}
+
+export interface IMenuItem {
+  label: string
+  href: string
+  // Отключённый пункт: серый, без ссылки
+  disabled?: boolean
+}

@@ -1,0 +1,51 @@
+# Development
+
+## 1. Родительская директория
+- Добавить репозиторий `nordmann-ui`
+- Создать директорию "@bash" и добавить всё из "nordmann-ui/bash/runners/"
+```
+📂 Parent Folder
+  📂 @bash
+  📑 nordmann-ui
+  📑 Проект, например на Next.js
+```
+
+- Проект подключает Ui-Kit как npm-пакет `nordmann-ui` и не зависит от расположения папки `nordmann-ui`
+- Во время разработки Ui-Kit пакет можно подключить в проект из соседней папки, без публикации в npm — см. Local Package
+
+## 2. Проект `nordmann-ui`
+
+**Клонирование проекта**
+```bash
+git clone https://github.com/anton-sergeenkov/nordmann-ui.git
+```
+
+**Установка зависимостей для проекта**
+```bash
+npm i
+```
+
+**Команды**
+```bash
+npm run storybook   # Storybook (@storybook/react-vite) на http://localhost:6006
+npm run build       # сборка npm-пакета в dist: index.js, styles.css и типы
+npm run build:watch # пересборка dist при изменениях в src — для локального подключения в проект (Local Package)
+npm run lint        # ESLint
+npm run deploy      # сборка Storybook и публикация на GitHub Pages
+```
+
+**Основные зависимости**
+- [Mantine](https://mantine.dev/) - компоненты, на которых построен Ui-Kit
+- [Phosphor](https://phosphoricons.com/) - иконки
+
+## 3. Новый компонент
+- Лежит в `src/ui/<категория>/<Компонент>`: сам компонент, `styles.module.css`, `index.ts`, `story.stories.tsx` и `Usage.mdx`. За образец взять соседний
+- Экспортируется из `src/index.ts`, иначе в приложении он недоступен
+- `UiProvider`, глобальные стили и Roboto для историй подключены в `.storybook/preview.tsx`, в самих историях их импортировать не нужно
+- Текущий путь для активного пункта меню задаётся параметром истории: `parameters: { pathname: "/contacts" }`
+
+## 4. Публикация npm-пакета
+1. Увеличить `version` в `package.json`
+2. Выполнить `npm publish` — перед публикацией автоматически запустится `npm run build`
+3. В проекте обновить пакет: `npm i nordmann-ui@latest --prefer-online`.
+   Без флага npm может взять сведения о пакете из своего кэша и поставить предыдущую версию

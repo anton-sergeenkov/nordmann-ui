@@ -1,0 +1,55 @@
+# Usage
+
+### Public
+
+```ts
+import { UiProjectCards } from "nordmann-ui"
+import type { IUiProjectCardsItem } from "nordmann-ui"
+```
+
+### Internal
+
+```ts
+import UiProjectCards from "../../cards/UiProjectCards"
+import type { IUiProjectCardsItem } from "../../cards/UiProjectCards"
+```
+
+### Usage
+
+- Сетка карточек: логотип, заголовок, описание и ссылки. Колонок 4, на узких экранах 3, 2 и 1
+- У карточки тонкая рамка и лёгкая тень, как у `UiChipsCards` и `UiListCards`. При наведении карточка приподнимается, тень становится глубже
+- Ссылки стоят в ряд и прижаты к низу карточки, поэтому в ряду карточек они на одной линии
+- Все ссылки, в том числе логотип, открываются в новой вкладке
+
+Пропсы:
+
+- `data` — `IUiProjectCardsItem[]`:
+  - `title` — заголовок
+  - `href` — адрес ссылки-логотипа
+  - `src` — логотип: импорт картинки или адрес файла
+  - `description` — описание
+  - `links` — ссылки внизу карточки, у каждой `label` и `href`; необязательны
+- `theme` — фон карточек: `light` (по умолчанию) | `dark` | `blue-violet` | `green-yellow`
+- `themeLink` — тема ссылок `UiAnchor`, по умолчанию `dark-arrow`: стрелка ↗, при наведении — акцентный цвет. У `theme="dark"` ссылки белые при любой теме
+- `withOptions` — кнопка ⋮ в углу карточки (`UiOptions`) с меню тех же ссылок, по умолчанию `false`
+- `className` — дополнительный класс сетки
+- `classNames` — классы внутренних элементов: `item` — карточка
+
+```tsx
+import { UiProjectCards } from "nordmann-ui"
+import type { IUiProjectCardsItem } from "nordmann-ui"
+
+import coverBlog from "./img/blog.svg"
+
+const LIST_PROJECTS: IUiProjectCardsItem[] = [
+  {
+    title: "Blog",
+    href: "https://example.com/",
+    src: coverBlog,
+    description: "Blog about Scandinavian and Slavic mythology",
+    links: [{ label: "Website", href: "https://example.com/" }],
+  },
+]
+
+const SectionProjects = () => <UiProjectCards data={LIST_PROJECTS} />
+```

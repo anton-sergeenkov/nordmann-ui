@@ -1,0 +1,40 @@
+# Usage
+
+### Public
+
+```ts
+import { UiProfile } from "nordmann-ui"
+```
+
+### Internal
+
+```ts
+import UiProfile from "../../profile/UiProfile"
+```
+
+### Usage
+
+- Аватар 48px с именем и подписью, например автор сайта в футере
+- Под аватаром ровный лавандовый фон: он виден, если у картинки прозрачный фон
+
+Пропсы:
+
+- `src` — `IStaticImageData` или `string`: импорт картинки или адрес. Нет — без аватара
+- `name` — имя
+- `secondaryText` — подпись под именем, например должность; необязательна
+- `theme` — цвет текста: `dark` (по умолчанию) — тёмный, `light` — белый, для тёмного фона
+- `className` — дополнительный класс
+
+```tsx
+import { UiProfile } from "nordmann-ui"
+
+import avatar from "./img/avatar.png"
+
+const Author = () => (
+  <UiProfile
+    src={avatar}
+    name="Anton Sergeenkov"
+    secondaryText="React & Vue Frontend Developer"
+  />
+)
+```

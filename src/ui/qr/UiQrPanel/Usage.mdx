@@ -1,0 +1,64 @@
+# Usage
+
+### Public
+
+```ts
+import { UiQrPanel } from "nordmann-ui"
+import type { IUiQrPanelItem } from "nordmann-ui"
+```
+
+### Internal
+
+```ts
+import UiQrPanel from "../../qr/UiQrPanel"
+import type { IUiQrPanelItem } from "../../qr/UiQrPanel"
+```
+
+### Usage
+
+- Панель с несколькими QR-кодами: слева список, справа код выбранного пункта, его название и кнопка-ссылка
+- Первый пункт выбран сразу. Порядок в списке — порядок в `data`
+- Собрана из `UiQrCard` и `UiButton`, переключение — вкладки Mantine: пункты выбираются кликом и стрелками: вверх и вниз, а когда список стоит строкой — влево и вправо
+- Высота — четыре пункта списка (340px). Пунктов больше — панель растёт, код остаётся по центру высоты
+- Все коды сразу есть на странице, при выборе пункта ничего не загружается
+- Ширина — вся ширина родителя. До 960px список становится строкой над кодом, до 640px в ней остаются только иконки, поэтому `icon` лучше задать всем пунктам
+
+Пропсы:
+
+- `data` — `IUiQrPanelItem[]`: пункты
+- `buttonLabel` — текст кнопки, по умолчанию «Open»
+- `order` — уровень заголовка рядом с кодом от 1 до 6, по умолчанию 3 (`h3`). На размер шрифта не влияет
+- `minModules` — `number`: одна сетка для всех кодов, нарисованных по `value`, подробнее — в `UiQrCode` (необязательна, на `src` не влияет)
+- `className` — дополнительный класс
+
+Пункт `IUiQrPanelItem`:
+
+- `label` — название
+- `icon` — `React.ReactNode`: иконка в списке и в центре кода, например из `@phosphor-icons/react`
+- `value` — адрес, который открывает код
+- `src` — `IStaticImageData` или `string`: готовая картинка кода вместо `value`
+- `alt` — описание кода для скринридера, по умолчанию «QR code: название»
+- `link` — `IUiQrCardLink`: `label` — подпись под названием, `href` — адрес кнопки. Нет — пункт без подписи и кнопки
+
+```tsx
+import { GithubLogo, TelegramLogo } from "@phosphor-icons/react"
+import { UiQrPanel } from "nordmann-ui"
+import type { IUiQrPanelItem } from "nordmann-ui"
+
+const data: IUiQrPanelItem[] = [
+  {
+    label: "Telegram",
+    icon: <TelegramLogo />,
+    value: "https://t.me/",
+    link: { label: "t.me", href: "https://t.me/" },
+  },
+  {
+    label: "GitHub",
+    icon: <GithubLogo />,
+    value: "https://github.com/",
+    link: { label: "github.com", href: "https://github.com/" },
+  },
+]
+
+const Contacts = () => <UiQrPanel data={data} minModules={37} />
+```

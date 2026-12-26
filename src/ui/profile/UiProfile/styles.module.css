@@ -1,0 +1,48 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Видно под картинкой с прозрачным фоном */
+  background-color: #dfe3ff;
+}
+
+.text {
+  min-width: 0;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.secondaryText {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/***************************************************
+THEME
+/***************************************************/
+
+.item--light .name {
+  color: var(--color-white);
+}
+.item--light .secondaryText {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.item--dark .name {
+  color: var(--color-black-lighter);
+}
+.item--dark .secondaryText {
+  color: var(--color-gray-80);
+}

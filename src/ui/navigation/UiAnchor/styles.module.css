@@ -1,0 +1,46 @@
+/***************************************************
+ITEM
+Ссылка внутри текста: размер шрифта — как у текста вокруг, черта снизу —
+рамка, чтобы была под каждой строкой длинной ссылки
+/***************************************************/
+.item {
+  border-bottom: 1px solid currentColor;
+  text-decoration: none;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.item:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Стрелка ↗ темы dark-arrow, по центру строки */
+.arrow {
+  white-space: nowrap;
+}
+.arrow svg {
+  vertical-align: -0.21em;
+}
+
+/***************************************************
+THEME
+/***************************************************/
+.item--blue-underlined {
+  color: var(--color-violet-blue);
+}
+.item--dark-underlined {
+  color: var(--color-black-lighter);
+}
+/* Черта серая, после текста стрелка ↗ */
+.item--dark-arrow {
+  border-color: var(--color-gray-30);
+  color: var(--color-black-lighter);
+}
+
+/* После тем: при наведении у всех — акцентный цвет */
+.item:hover {
+  border-color: currentColor;
+  color: var(--color-violet-blue-light);
+}

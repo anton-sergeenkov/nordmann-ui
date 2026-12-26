@@ -1,0 +1,68 @@
+/***************************************************
+ROOT
+Классы Mantine SegmentedControl (root, control, label, indicator)
+/***************************************************/
+/* Дорожка шириной по пунктам */
+.root {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px;
+  border: 1px solid var(--color-gray-30);
+  border-radius: 999px;
+  background-color: var(--color-white);
+}
+/* Рамка фокуса — вокруг всего переключателя, а не пункта */
+.root:has(:focus-visible) {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/***************************************************
+ITEM
+/***************************************************/
+/* Если пунктам не хватает места, подписи обрезаются многоточием */
+.control {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* font-size и padding задаёт Mantine по пропу size.
+   С line-height 1.5 высота при любом размере — целое число пикселей */
+.label {
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-gray-80);
+  outline: none;
+}
+.label:hover {
+  color: var(--color-violet-blue-light);
+}
+
+/* Плашка под выбранным пунктом.
+   ::before — она же, пока на странице не загрузились скрипты */
+.indicator,
+.label[data-active]::before {
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+/***************************************************
+THEME
+dark — как у UiBadge с темой dark, blue — как у UiButton с темой blue
+/***************************************************/
+.item--dark .label[data-active] {
+  color: var(--color-gray-10);
+}
+.item--dark .indicator,
+.item--dark .label[data-active]::before {
+  background-color: var(--color-black-opacity-7);
+}
+
+.item--blue .label[data-active] {
+  color: var(--color-white);
+}
+.item--blue .indicator,
+.item--blue .label[data-active]::before {
+  background-color: var(--color-violet-blue-light);
+}

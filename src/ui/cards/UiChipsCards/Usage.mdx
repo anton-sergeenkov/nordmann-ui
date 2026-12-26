@@ -1,0 +1,45 @@
+# Usage
+
+### Public
+
+```ts
+import { UiChipsCards } from "nordmann-ui"
+import type { IUiChipsCardsItem } from "nordmann-ui"
+```
+
+### Internal
+
+```ts
+import UiChipsCards from "../../cards/UiChipsCards"
+import type { IUiChipsCardsItem } from "../../cards/UiChipsCards"
+```
+
+### Usage
+
+- Сетка карточек: в каждой иконка и заголовок, под ними — плашки `UiBadge`
+- Карточка белая, с тонкой рамкой, скруглением 16px и едва заметной тенью
+- Иконка — в светло-фиолетовом квадрате 40px, акцентного цвета
+- Рассчитана на 4 карточки: 4 колонки, при ширине экрана до 1024px — 2, до 600px — 1
+- Разметка — список: каждая карточка в `li`, заголовок — `h3`
+
+Пропсы:
+
+- `data` — `IUiChipsCardsItem[]`: `title` — заголовок, `icon` — иконка, например из `@phosphor-icons/react` (необязательна), `items` — подписи плашек
+- `className` — дополнительный класс
+
+```tsx
+import { Browser, HardDrives } from "@phosphor-icons/react"
+import { UiChipsCards } from "nordmann-ui"
+import type { IUiChipsCardsItem } from "nordmann-ui"
+
+const LIST_STACK: IUiChipsCardsItem[] = [
+  {
+    title: "Frontend",
+    icon: <Browser />,
+    items: ["React.js", "Vue.js", "Next.js", "TypeScript"],
+  },
+  { title: "Backend", icon: <HardDrives />, items: ["Node.js"] },
+]
+
+const Stack = () => <UiChipsCards data={LIST_STACK} />
+```

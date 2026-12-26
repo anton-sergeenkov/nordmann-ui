@@ -1,0 +1,65 @@
+/***************************************************
+SECTION
+/***************************************************/
+.sectionMaxWidth {
+  max-width: 1200px;
+  margin: auto;
+}
+.sectionPaddingY {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+.sectionPaddingX {
+  padding-left: var(--spacing-page);
+  padding-right: var(--spacing-page);
+}
+/* Контент — до 1150px, боковые отступы добавляются снаружи */
+.sectionMaxWidth.sectionPaddingX {
+  max-width: calc(1150px + 2 * var(--spacing-page));
+}
+
+/***************************************************
+THEME
+Фон обёртки — на всю ширину экрана
+/***************************************************/
+.item--blue-gray {
+  background-color: var(--color-blue-gray-lighter);
+}
+
+/* isolation: пятно (::before) с z-index: -1 рисуется над фоном,
+   но под содержимым */
+.item--blue-white {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: var(--bg-gradient-blue-white);
+}
+/* Мягкое сиреневое пятно в правом верхнем углу */
+.item--blue-white::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  right: -120px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    circle,
+    rgba(102, 115, 255, 0.14),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.item--blue-violet {
+  background-image: var(--bg-gradient-blue-violet);
+}
+
+.item--blue-violet-darker {
+  background-image: var(--bg-gradient-blue-violet-darker);
+}
+
+.item--green-yellow {
+  background-image: var(--bg-gradient-green-yellow);
+}

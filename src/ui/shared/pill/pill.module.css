@@ -1,0 +1,200 @@
+/***************************************************
+PILL
+Кнопка-пилюля: UiButton (<button> или <a>) и кнопка UiNavDropdown
+/***************************************************/
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.pill:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/* Иконки Phosphor — 1em: размер задаёт font-size обёртки */
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Длинный текст обрезается многоточием, если кнопке не хватает места.
+   padding — чтобы overflow не срезал нижние части букв: line-height у кнопки 1 */
+.label {
+  padding: 3px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/***************************************************
+SIZE
+/***************************************************/
+.size--xs {
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+}
+.size--xs .icon {
+  font-size: 15px;
+}
+
+.size--sm {
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+}
+.size--sm .icon {
+  font-size: 15px;
+}
+
+.size--md {
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+}
+.size--md .icon {
+  font-size: 19px;
+}
+
+/***************************************************
+FONT SIZE
+Отдельно от размеров кнопки: тем же шрифтом набраны пункты UiNavDropdown
+/***************************************************/
+.font--xs,
+.font--sm {
+  font-size: 14px;
+}
+.font--md {
+  font-size: 16px;
+}
+
+/***************************************************
+THEME + VARIANT
+light — светлая кнопка для тёмного фона,
+dark — тёмная кнопка для светлого фона,
+blue — синяя кнопка для светлого фона, при наведении темнеет
+/***************************************************/
+.item--light.variant--filled {
+  border-color: var(--color-white);
+  color: var(--color-black-lighter);
+  background-color: var(--color-white);
+}
+.item--light.variant--filled:hover {
+  border-color: var(--color-gray-30);
+  background-color: var(--color-gray-30);
+}
+
+.item--light.variant--outline {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: var(--color-white);
+  background-color: transparent;
+}
+.item--light.variant--outline:hover {
+  border-color: var(--color-white);
+  background-color: var(--color-white-opacity-1);
+}
+
+.item--dark.variant--filled {
+  border-color: var(--color-black-lighter);
+  color: var(--color-white);
+  background-color: var(--color-black-lighter);
+}
+.item--dark.variant--filled:hover {
+  border-color: #3f3f3f;
+  background-color: #3f3f3f;
+}
+
+.item--dark.variant--outline {
+  border-color: rgba(43, 43, 43, 0.7);
+  color: var(--color-black-lighter);
+  background-color: transparent;
+}
+.item--dark.variant--outline:hover {
+  border-color: var(--color-black-lighter);
+  background-color: var(--color-black-opacity-1);
+}
+
+.item--blue.variant--filled {
+  border-color: var(--color-violet-blue-light);
+  color: var(--color-white);
+  background-color: var(--color-violet-blue-light);
+}
+.item--blue.variant--filled:hover {
+  border-color: var(--color-black-lighter);
+  background-color: var(--color-black-lighter);
+}
+
+.item--blue.variant--outline {
+  border-color: var(--color-violet-blue-light);
+  color: var(--color-violet-blue-light);
+  background-color: transparent;
+}
+.item--blue.variant--outline:hover {
+  background-color: var(--color-violet-blue-lighter);
+}
+
+/* Без фона и рамки. data-expanded ставит Mantine на кнопку открытого меню */
+.item--light.variant--subtle {
+  color: var(--color-white);
+  background-color: transparent;
+}
+.item--light.variant--subtle:hover,
+.item--light.variant--subtle[data-expanded] {
+  background-color: var(--color-white-opacity-1);
+}
+
+.item--dark.variant--subtle {
+  color: var(--color-black-lighter);
+  background-color: transparent;
+}
+.item--dark.variant--subtle:hover,
+.item--dark.variant--subtle[data-expanded] {
+  background-color: var(--color-gray-30);
+}
+
+.item--blue.variant--subtle {
+  color: var(--color-violet-blue-light);
+  background-color: transparent;
+}
+.item--blue.variant--subtle:hover,
+.item--blue.variant--subtle[data-expanded] {
+  background-color: var(--color-violet-blue-lighter);
+}
+
+/***************************************************
+DISABLED
+Стоит после тем: перекрывает их цвета, в том числе при наведении
+/***************************************************/
+.pill:disabled,
+.pill:disabled:hover {
+  border-color: var(--color-gray-35);
+  color: var(--color-gray-60);
+  background-color: var(--color-gray-35);
+  cursor: not-allowed;
+}
+.variant--outline:disabled,
+.variant--outline:disabled:hover {
+  background-color: transparent;
+}
+.variant--subtle:disabled,
+.variant--subtle:disabled:hover {
+  border-color: transparent;
+  background-color: transparent;
+}
+/* На тёмном фоне серая рамка была бы ярче текста */
+.item--light.variant--outline:disabled {
+  border-color: rgba(255, 255, 255, 0.25);
+}

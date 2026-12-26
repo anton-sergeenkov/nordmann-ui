@@ -1,0 +1,34 @@
+# Usage
+
+### Public
+
+```ts
+import { UiPaper } from "nordmann-ui"
+```
+
+### Internal
+
+```ts
+import UiPaper from "../../layout/UiPaper"
+```
+
+### Usage
+
+- Белый блок со скруглением 8px для любого содержимого
+- Содержимое, которое шире блока, прокручивается внутри него
+
+Пропсы:
+
+- `children` — содержимое
+- `withPadding` — внутренний отступ 40px, по умолчанию `true`
+- `withShadow` — тень, по умолчанию `false`
+- `className` — дополнительный класс
+- Остальные атрибуты `<div>` (`id`, `ref`, `aria-*`) передаются блоку
+
+```tsx
+import { UiPaper } from "nordmann-ui"
+
+const About = () => (
+  <UiPaper withShadow>Frontend developer with 7 years of experience</UiPaper>
+)
+```
