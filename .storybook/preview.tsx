@@ -34,6 +34,9 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
+          // Главная страница: Storybook открывает первую в списке
+          "Overview",
+
           // Navigation
           "navigation",
           "Navigation",
