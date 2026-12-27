@@ -69,6 +69,10 @@ const preview: Preview = {
           "qr",
           "QR",
 
+          // Pages
+          "pages",
+          "Pages",
+
           "*",
           "docs",
         ],

@@ -45,7 +45,7 @@ const links = [
 ]
 
 const meta: Meta<typeof UiProfileCard> = {
-  title: "Profile/UiProfileCard",
+  title: "Pages/UiProfileCard",
   component: UiProfileCard,
   tags: ["autodocs"],
   argTypes: {

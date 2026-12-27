@@ -1,0 +1,43 @@
+# Usage
+
+### Public
+
+```ts
+import { UiPresentationGallery } from "nordmann-ui"
+import type { IUiPresentationGalleryItem } from "nordmann-ui"
+```
+
+### Internal
+
+```ts
+import UiPresentationGallery from "../../pages/UiPresentationGallery"
+import type { IUiPresentationGalleryItem } from "../../pages/UiPresentationGallery"
+```
+
+### Usage
+
+- Лента картинок одна под другой на тёмном фоне: слайды презентации, фотографии
+- Ширина картинки — 90% блока, но не больше 850px, высота по пропорциям. При ширине экрана до 768px — во всю ширину
+- Картинки загружаются по мере прокрутки
+
+Пропсы:
+
+- `data` — `IUiPresentationGalleryItem[]`:
+  - `src` — картинка: импорт или адрес
+  - `alt` — описание для скринридера
+- `className` — дополнительный класс
+
+```tsx
+import { UiPresentationGallery } from "nordmann-ui"
+import type { IUiPresentationGalleryItem } from "nordmann-ui"
+
+import img1 from "./img/1.png"
+import img2 from "./img/2.png"
+
+const LIST_IMAGES: IUiPresentationGalleryItem[] = [
+  { src: img1, alt: "Route map" },
+  { src: img2, alt: "Camp by the lake" },
+]
+
+const Trip = () => <UiPresentationGallery data={LIST_IMAGES} />
+```
