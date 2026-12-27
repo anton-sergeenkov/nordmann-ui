@@ -35,12 +35,12 @@ npm run dev # Приложение
 
 ## Ссылки
 
-- https://anton-sergeenkov.github.io/nordmann-ui/ - StoryBook для Ui-Kit
+- https://nordmann-ui.vercel.app - StoryBook для Ui-Kit
 - https://github.com/anton-sergeenkov/nordmann-ui - Репозиторий
 
 ---
 
 ## Документация
 
-- [Installation](https://anton-sergeenkov.github.io/nordmann-ui/?path=/docs/docs-installation--docs) - Подключение в приложение: стили, провайдер, шрифты, иконки, навигация
-- [Development](https://anton-sergeenkov.github.io/nordmann-ui/?path=/docs/docs-development--docs) - Разработка: установка, команды, новый компонент, публикация
+- [Installation](https://nordmann-ui.vercel.app/?path=/docs/docs-installation--docs) - Подключение в приложение: стили, провайдер, шрифты, иконки, навигация
+- [Development](https://nordmann-ui.vercel.app/?path=/docs/docs-development--docs) - Разработка: установка, команды, новый компонент, публикация

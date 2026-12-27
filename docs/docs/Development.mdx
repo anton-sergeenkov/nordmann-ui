@@ -2,10 +2,8 @@
 
 ## 1. Родительская директория
 - Добавить репозиторий `nordmann-ui`
-- Создать директорию "@bash" и добавить всё из "nordmann-ui/bash/runners/"
 ```
 📂 Parent Folder
-  📂 @bash
   📑 nordmann-ui
   📑 Проект, например на Next.js
 ```
@@ -31,7 +29,7 @@ npm run storybook   # Storybook (@storybook/react-vite) на http://localhost:60
 npm run build       # сборка npm-пакета в dist: index.js, styles.css и типы
 npm run build:watch # пересборка dist при изменениях в src — для локального подключения в проект (Local Package)
 npm run lint        # ESLint
-npm run deploy      # сборка Storybook и публикация на GitHub Pages
+npm run push        # коммит и отправка на GitHub, после этого Vercel сам обновит Storybook
 ```
 
 **Основные зависимости**

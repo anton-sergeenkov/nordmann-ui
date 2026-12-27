@@ -1,13 +1,13 @@
 # Local Package
 
 Подключение nordmann-ui в приложение из соседней папки, без публикации в npm.
-Изменения в `src` появляются в приложении через секунду-две, страница обновляется сама.
-Настроено в Портфолио (`anton-sergeenkov.github.io`), для другого приложения — в конце страницы.
+Изменения в `src` сразу появляются в приложении.
+Настроено в Портфолио (`dev-portfolio`), для другого приложения — в конце страницы.
 
 ```
 📂 @app-next
-  📑 nordmann-ui                  npm run build:watch → dist
-  📑 anton-sergeenkov.github.io   node_modules/nordmann-ui → ../nordmann-ui
+  📑 nordmann-ui     npm run build:watch → dist
+  📑 dev-portfolio   node_modules/nordmann-ui → ../nordmann-ui
 ```
 
 ## Включить
@@ -28,8 +28,6 @@ npm run build:watch
 npm run dev
 ```
 
-При запуске приложение пишет строку `- nordmann-ui: локальная версия /…/nordmann-ui` — значит, подключена локальная папка.
-
 ## Выключить — вернуть пакет из npm
 
 ```bash
@@ -37,17 +35,14 @@ npm i
 ```
 
 - Ставит версию nordmann-ui из `package-lock.json` приложения
-- После переключения перезапустить `npm run dev`: режим определяется при запуске
+- После переключения в любую сторону перезапустить `npm run dev`
 
 ## Как это работает
 
 - `ui:local` — это `npm i --no-save ../nordmann-ui`: `node_modules/nordmann-ui` становится ссылкой на папку `nordmann-ui`.
   `package.json` и `package-lock.json` приложения не меняются
 - Через ссылку приложение берёт то же, что из npm-пакета: `dist/index.js`, `dist/styles.css` и типы
-- `build:watch` — это `vite build --watch`: пересобирает `dist` при изменениях в `src`.
-  Плагин в `vite.config.ts` параллельно запускает `tsc --watch` для типов и не очищает `dist` при каждой пересборке — иначе пропадали бы типы
-- `next.config.js` приложения проверяет, ссылка ли `node_modules/nordmann-ui`, и тогда включает слежение за ней:
-  по умолчанию Next.js считает `node_modules` неизменяемыми и не замечает пересборку `dist`
+- `build:watch` при изменениях в `src` обновляет `dist`: Vite собирает JS и CSS, `tsc` — типы
 - Mantine и Phosphor берутся из `nordmann-ui/node_modules` — в nordmann-ui должен быть выполнен `npm i`. React — из приложения
 
 ## Важно
@@ -55,23 +50,28 @@ npm i
 - Любой `npm i` в приложении, в том числе установка нового пакета, возвращает nordmann-ui из npm. После него снова выполнить `npm run ui:local`
 - Проверить, что подключено: `ls -la node_modules/nordmann-ui` — стрелка `-> ../../nordmann-ui` означает локальную папку
 - Компонент доступен в приложении, только если он экспортируется из `src/index.ts`
-- Работает со сборщиком webpack: приложение запускается с флагом `--webpack`
-- `npm run build` и `npm run deploy` приложения при подключённой папке собирают сайт с локальной nordmann-ui, вместе с неопубликованными изменениями.
-  Чтобы выложить сайт с опубликованной версией:
+- `build:watch` не очищает `dist`: типы удалённых компонентов остаются там до `npm run build`
+- Vercel собирает сайт с пакетом из npm. Чтобы изменения попали на сайт:
   1. Опубликовать пакет (Development → Публикация npm-пакета)
   2. В приложении выполнить `npm i nordmann-ui@latest --prefer-online` — заменяет ссылку пакетом из npm и обновляет версию в `package.json`
-  3. `npm run deploy`
+  3. `npm run push`
 
 ## Подключить в другое приложение
 
-Приложение должно лежать рядом с nordmann-ui и собираться webpack (`next dev --webpack`, `next build --webpack`).
+Приложение на Vite должно лежать рядом с nordmann-ui.
 
-**1. Скрипт в `package.json` приложения**
+**1. Скрипт в `package.json`**
 
 ```json
 "ui:local": "npm i --no-save ../nordmann-ui"
 ```
 
-**2. Слежение за ссылкой в `next.config.js`**
+**2. Один React на странице — в `vite.config.ts`**
 
-Перенести из `next.config.js` Портфолио проверку `isNordmannUiLinked` и функцию `webpack`.
+```ts
+resolve: {
+  dedupe: ["react", "react-dom"],
+},
+```
+
+У nordmann-ui в `node_modules` свой React. Без этой настройки на странице окажутся два экземпляра, и вместо неё будет ошибка `Invalid hook call`.
