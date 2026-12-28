@@ -1,5 +1,5 @@
-/* Полупрозрачный серый круг с иконкой: кнопка часто лежит поверх картинки.
-   Иконка тёмная, чтобы читалась и на тёмной картинке, и на белом фоне */
+/* Полупрозрачный круг с иконкой: кнопка часто лежит поверх картинки.
+   Цвет круга и иконки — в темах ниже */
 .button {
   display: inline-flex;
   align-items: center;
@@ -10,20 +10,40 @@
   border: 0;
   border-radius: 50%;
   font-size: 24px; /* размер иконки: иконки Phosphor по умолчанию 1em */
-  color: var(--color-black-lighter);
-  background-color: color-mix(in srgb, var(--color-gray-30) 60%, transparent);
   backdrop-filter: blur(6px);
   cursor: pointer;
   transition: background-color 0.15s;
 }
-/* data-expanded ставит Mantine на кнопку, пока меню открыто */
-.button:hover,
-.button[data-expanded] {
-  background-color: color-mix(in srgb, var(--color-gray-30) 85%, transparent);
-}
 .button:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
+}
+
+/***************************************************
+THEME
+data-expanded ставит Mantine на кнопку, пока меню открыто
+/***************************************************/
+/* Для светлой карточки: тёмная иконка на сером */
+.item--light {
+  color: var(--color-black-lighter);
+  background-color: color-mix(in srgb, var(--color-gray-50) 35%, transparent);
+}
+.item--light:hover,
+.item--light[data-expanded] {
+  background-color: color-mix(in srgb, var(--color-gray-50) 60%, transparent);
+}
+
+/* Для тёмной карточки или картинки: белая иконка, круг почти прозрачный */
+.item--dark {
+  color: var(--color-white);
+  background-color: var(--color-white-opacity-2);
+}
+.item--dark:hover,
+.item--dark[data-expanded] {
+  background-color: color-mix(in srgb, var(--color-white) 35%, transparent);
+}
+.item--dark:focus-visible {
+  outline-color: var(--color-white);
 }
 
 /***************************************************

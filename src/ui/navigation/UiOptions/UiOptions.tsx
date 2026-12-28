@@ -2,11 +2,19 @@ import cn from "classnames"
 import { Menu } from "@mantine/core"
 import { DotsThreeVertical } from "@phosphor-icons/react"
 
+import { checkTheme } from "../../../utils"
 import { dropdownClassName, dropdownItemClassName } from "../../shared/dropdown"
 
 import styles from "./styles.module.css"
 
 // https://mantine.dev/core/menu/
+
+export const options = {
+  theme: ["light", "dark"],
+}
+
+// light — для светлой карточки, dark — для тёмной карточки или картинки
+export type TTheme = "light" | "dark"
 
 export interface IUiOptionsItem {
   label: string
@@ -15,6 +23,7 @@ export interface IUiOptionsItem {
 
 interface IProps {
   data: IUiOptionsItem[]
+  theme?: TTheme
   // Название кнопки для скринридера: на самой кнопке только иконка
   label?: string
   className?: string
@@ -22,7 +31,7 @@ interface IProps {
 
 // Круглая кнопка ⋮ с меню ссылок. Место кнопки задаётся через className
 const UiOptions: React.FC<IProps> = (props) => {
-  const { data, label = "Options", className } = props
+  const { data, theme = "light", label = "Options", className } = props
 
   return (
     // Меню Mantine: закрывается по клику на пункт, клику мимо и Esc,
@@ -38,7 +47,7 @@ const UiOptions: React.FC<IProps> = (props) => {
       <Menu.Target>
         <button
           type="button"
-          className={cn(styles.button, className)}
+          className={cn(styles.button, checkTheme(theme, styles), className)}
           aria-label={label}
         >
           <DotsThreeVertical weight="bold" aria-hidden="true" />

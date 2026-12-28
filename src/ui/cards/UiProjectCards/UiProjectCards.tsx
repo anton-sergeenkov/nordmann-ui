@@ -3,6 +3,7 @@ import { checkTheme } from "../../../utils"
 import UiAnchor from "../../navigation/UiAnchor"
 import type { TTheme as TThemeUiAnchor } from "../../navigation/UiAnchor"
 import UiOptions from "../../navigation/UiOptions"
+import type { TTheme as TThemeUiOptions } from "../../navigation/UiOptions"
 import { cardClassName, cardHoverClassName } from "../../shared/card"
 import type { IStaticImageData } from "../../../types/common"
 
@@ -46,6 +47,8 @@ interface IProps {
   withLinks?: boolean
   // Кнопка ⋮ в углу карточки: меню с теми же ссылками
   withOptions?: boolean
+  // Тема кнопки ⋮ (см. UiOptions): dark — для тёмных картинок
+  themeOptions?: TThemeUiOptions
   className?: string
   // Классы внутренних элементов: item — карточка
   classNames?: { item?: string }
@@ -61,6 +64,7 @@ const UiProjectCards: React.FC<IProps> = (props) => {
     themeLink = "dark-arrow",
     withLinks = true,
     withOptions = false,
+    themeOptions = "light",
     className,
     classNames,
   } = props
@@ -124,6 +128,7 @@ const UiProjectCards: React.FC<IProps> = (props) => {
                 <UiOptions
                   className={styles.options}
                   data={links}
+                  theme={themeOptions}
                   label={title}
                 />
               )}

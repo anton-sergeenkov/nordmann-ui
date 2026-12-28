@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiProjectCards, { options } from "./UiProjectCards"
 import { options as optionsUiAnchor } from "../../navigation/UiAnchor"
+import { options as optionsUiOptions } from "../../navigation/UiOptions"
 
 import coverImage from "../../../../resources/img/card.svg"
 import photoImage from "../../../../resources/img/avatar-ai.jpg"
@@ -61,6 +62,10 @@ const meta: Meta<typeof UiProjectCards> = {
     withOptions: {
       control: { type: "boolean" },
     },
+    themeOptions: {
+      options: optionsUiOptions.theme,
+      control: { type: "radio" },
+    },
   },
   args: {
     theme: "light",
@@ -69,6 +74,7 @@ const meta: Meta<typeof UiProjectCards> = {
     data,
     withLinks: true,
     withOptions: false,
+    themeOptions: "light",
   },
   decorators: [
     (Story) => (
@@ -104,6 +110,18 @@ export const OptionsOnly: Story = {
 export const Dark: Story = {
   args: {
     theme: "dark",
+  },
+}
+
+// Тёмная карточка с тёмной картинкой: кнопка ⋮ белая
+export const DarkWithOptions: Story = {
+  args: {
+    theme: "dark",
+    fit: "cover",
+    withLinks: false,
+    withOptions: true,
+    themeOptions: "dark",
+    data: data.map((element) => ({ ...element, src: photoImage })),
   },
 }
 

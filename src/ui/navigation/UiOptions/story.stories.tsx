@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import UiOptions from "./UiOptions"
+import UiOptions, { options } from "./UiOptions"
 
 import photoImage from "../../../../resources/img/avatar-ai.jpg"
 
@@ -8,7 +8,14 @@ const meta: Meta<typeof UiOptions> = {
   title: "Navigation/UiOptions",
   component: UiOptions,
   tags: ["autodocs"],
+  argTypes: {
+    theme: {
+      options: options.theme,
+      control: { type: "radio" },
+    },
+  },
   args: {
+    theme: "light",
     data: [
       { label: "Instagram", href: "https://www.instagram.com/" },
       { label: "YouTube", href: "https://www.youtube.com/" },
@@ -33,8 +40,11 @@ export const Basic: Story = {
   args: {},
 }
 
-// Поверх картинки: фон кнопки полупрозрачный
-export const OnImage: Story = {
+// Для тёмной карточки или картинки: белая иконка, круг почти прозрачный
+export const Dark: Story = {
+  args: {
+    theme: "dark",
+  },
   decorators: [
     (Story) => (
       <div
