@@ -11,15 +11,18 @@ CARD
   box-shadow: var(--box-shadow-subtle);
 }
 
-/* Наведение: карточка приподнимается, тень глубже */
+/* Наведение: карточка приподнимается, тень глубже.
+   data-expanded — у кнопки ⋮ (UiOptions) открыто меню. Меню рендерится в конце
+   body, и на нём :hover карточки пропадает: без :has она бы опускалась */
 .hover {
   transition:
     box-shadow 0.2s,
     transform 0.2s;
 }
-.hover:hover {
+.hover:hover,
+.hover:has([data-expanded]) {
   box-shadow: var(--box-shadow-raised);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .head {
