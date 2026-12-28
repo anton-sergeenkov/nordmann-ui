@@ -4,6 +4,7 @@ import UiProjectCards, { options } from "./UiProjectCards"
 import { options as optionsUiAnchor } from "../../navigation/UiAnchor"
 
 import coverImage from "../../../../resources/img/card.svg"
+import photoImage from "../../../../resources/img/avatar-ai.jpg"
 
 // Описания разной длины: ссылки всё равно на одной линии внизу карточек
 const data = [
@@ -46,9 +47,16 @@ const meta: Meta<typeof UiProjectCards> = {
       options: options.theme,
       control: { type: "radio" },
     },
+    fit: {
+      options: options.fit,
+      control: { type: "radio" },
+    },
     themeLink: {
       options: optionsUiAnchor.theme,
       control: { type: "radio" },
+    },
+    withLinks: {
+      control: { type: "boolean" },
     },
     withOptions: {
       control: { type: "boolean" },
@@ -56,8 +64,10 @@ const meta: Meta<typeof UiProjectCards> = {
   },
   args: {
     theme: "light",
+    fit: "contain",
     themeLink: "dark-arrow",
     data,
+    withLinks: true,
     withOptions: false,
   },
   decorators: [
@@ -83,6 +93,14 @@ export const WithOptions: Story = {
   },
 }
 
+// Все ссылки — в меню ⋮, внизу карточки их нет
+export const OptionsOnly: Story = {
+  args: {
+    withLinks: false,
+    withOptions: true,
+  },
+}
+
 export const Dark: Story = {
   args: {
     theme: "dark",
@@ -98,5 +116,13 @@ export const BlueViolet: Story = {
 export const GreenYellow: Story = {
   args: {
     theme: "green-yellow",
+  },
+}
+
+// Фото и скриншоты: картинка заполняет всё место, лишнее обрезается
+export const Cover: Story = {
+  args: {
+    fit: "cover",
+    data: data.map((element) => ({ ...element, src: photoImage })),
   },
 }

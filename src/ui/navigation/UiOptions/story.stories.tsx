@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import UiOptions from "./UiOptions"
 
+import photoImage from "../../../../resources/img/avatar-ai.jpg"
+
 const meta: Meta<typeof UiOptions> = {
   title: "Navigation/UiOptions",
   component: UiOptions,
@@ -29,4 +31,22 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {
   args: {},
+}
+
+// Поверх картинки: фон кнопки полупрозрачный
+export const OnImage: Story = {
+  decorators: [
+    (Story) => (
+      <div
+        style={{
+          width: "200px",
+          height: "160px",
+          padding: "10px",
+          background: `url(${photoImage}) center / cover`,
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
 }

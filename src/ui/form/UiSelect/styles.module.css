@@ -31,6 +31,6 @@ DROPDOWN
 
 /* Галочка у текущего значения */
 .option svg {
-  color: var(--color-violet-blue-light);
+  color: var(--color-accent);
   opacity: 1;
 }

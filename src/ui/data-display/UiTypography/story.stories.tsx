@@ -67,6 +67,9 @@ export const Gradient: Story = {
       <UiTypography component="h2" theme="blue-lightblue">
         Senior Frontend Developer: blue-lightblue
       </UiTypography>
+      <UiTypography component="h2" theme="green-lightgreen">
+        Senior Frontend Developer: green-lightgreen
+      </UiTypography>
       <UiTypography component="h2" theme="green-blue">
         Senior Frontend Developer: green-blue
       </UiTypography>

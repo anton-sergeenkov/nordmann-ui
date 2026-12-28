@@ -11,7 +11,7 @@ ITEM
     border-color 0.15s;
 }
 .item:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -42,5 +42,5 @@ THEME
 /* После тем: при наведении у всех — акцентный цвет */
 .item:hover {
   border-color: currentColor;
-  color: var(--color-violet-blue-light);
+  color: var(--color-accent);
 }

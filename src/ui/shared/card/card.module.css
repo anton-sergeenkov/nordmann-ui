@@ -11,6 +11,17 @@ CARD
   box-shadow: var(--box-shadow-subtle);
 }
 
+/* Наведение: карточка приподнимается, тень глубже */
+.hover {
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.hover:hover {
+  box-shadow: var(--box-shadow-raised);
+  transform: translateY(-1px);
+}
+
 .head {
   display: flex;
   align-items: center;
@@ -27,8 +38,8 @@ CARD
   height: 40px;
   border-radius: 12px;
   font-size: 20px;
-  color: var(--color-violet-blue-light);
-  background-color: var(--color-violet-blue-lighter);
+  color: var(--color-accent);
+  background-color: var(--color-accent-lighter);
 }
 
 .title {

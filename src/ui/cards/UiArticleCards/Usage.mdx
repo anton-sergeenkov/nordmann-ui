@@ -1,0 +1,48 @@
+# Usage
+
+### Public
+
+```ts
+import { UiArticleCards } from "nordmann-ui"
+import type { IUiArticleCardsItem } from "nordmann-ui"
+```
+
+### Internal
+
+```ts
+import UiArticleCards from "../../cards/UiArticleCards"
+import type { IUiArticleCardsItem } from "../../cards/UiArticleCards"
+```
+
+### Usage
+
+- Сетка карточек со статьями: темы плашками `UiBadge`, заголовок, описание и ссылка. Колонок 3, при ширине экрана до 960px — 2, до 600px — 1
+- Карточка белая, с тонкой рамкой, скруглением 16px и едва заметной тенью. При наведении приподнимается, как у `UiProjectCards`
+- Ссылка `UiAnchor` прижата к низу карточки, поэтому в ряду карточек ссылки на одной линии. Открывается в новой вкладке
+- Разметка — каждая карточка в `article`, заголовок — `h3`. Скринридер читает ссылку вместе с названием статьи
+
+Пропсы:
+
+- `data` — `IUiArticleCardsItem[]`:
+  - `title` — заголовок
+  - `href` — адрес статьи
+  - `description` — описание
+  - `tags` — темы статьи, необязательны
+- `label` — текст ссылки, по умолчанию `Read article`
+- `className` — дополнительный класс
+
+```tsx
+import { UiArticleCards } from "nordmann-ui"
+import type { IUiArticleCardsItem } from "nordmann-ui"
+
+const LIST_ARTICLES: IUiArticleCardsItem[] = [
+  {
+    title: "Basic Promise tasks in JavaScript",
+    href: "https://example.com/promise",
+    description: "Tasks on Promise that are often asked at interviews.",
+    tags: ["JavaScript"],
+  },
+]
+
+const Articles = () => <UiArticleCards data={LIST_ARTICLES} label="Read" />
+```

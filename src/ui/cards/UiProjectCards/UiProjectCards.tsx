@@ -3,16 +3,21 @@ import { checkTheme } from "../../../utils"
 import UiAnchor from "../../navigation/UiAnchor"
 import type { TTheme as TThemeUiAnchor } from "../../navigation/UiAnchor"
 import UiOptions from "../../navigation/UiOptions"
-import { cardClassName } from "../../shared/card"
+import { cardClassName, cardHoverClassName } from "../../shared/card"
 import type { IStaticImageData } from "../../../types/common"
 
 import styles from "./styles.module.css"
 
 export const options = {
   theme: ["light", "dark", "blue-violet", "green-yellow"],
+  fit: ["contain", "cover"],
 }
 
 type TTheme = "light" | "dark" | "blue-violet" | "green-yellow"
+
+// contain — картинка видна целиком (логотипы), cover — заполняет всё место,
+// лишнее обрезается (фото, скриншоты)
+type TFit = "contain" | "cover"
 
 interface IUiProjectCardsItemLink {
   label: string
@@ -26,15 +31,19 @@ export interface IUiProjectCardsItem {
   // Логотип: импорт или адрес файла
   src: IStaticImageData | string
   description: string
-  // Ссылки внизу карточки
+  // Ссылки: ряд внизу карточки (withLinks) и меню ⋮ (withOptions)
   links?: IUiProjectCardsItemLink[]
 }
 
 interface IProps {
   data: IUiProjectCardsItem[]
   theme?: TTheme
+  // Как картинка вписана в карточку
+  fit?: TFit
   // Тема ссылок внизу карточки (см. UiAnchor)
   themeLink?: TThemeUiAnchor
+  // Ряд ссылок внизу карточки
+  withLinks?: boolean
   // Кнопка ⋮ в углу карточки: меню с теми же ссылками
   withOptions?: boolean
   className?: string
@@ -48,7 +57,9 @@ const UiProjectCards: React.FC<IProps> = (props) => {
   const {
     data,
     theme = "light",
+    fit = "contain",
     themeLink = "dark-arrow",
+    withLinks = true,
     withOptions = false,
     className,
     classNames,
@@ -56,14 +67,24 @@ const UiProjectCards: React.FC<IProps> = (props) => {
 
   return (
     <div
-      className={cn(styles.gridContainer, checkTheme(theme, styles), className)}
+      className={cn(
+        styles.gridContainer,
+        checkTheme(theme, styles),
+        styles[`fit--${fit}`],
+        className,
+      )}
     >
       {data.map((element, index) => {
         const { title, href, src, description, links = [] } = element
 
         return (
           <div
-            className={cn(cardClassName, styles.gridItem, classNames?.item)}
+            className={cn(
+              cardClassName,
+              cardHoverClassName,
+              styles.gridItem,
+              classNames?.item,
+            )}
             key={index}
           >
             <a
@@ -84,7 +105,7 @@ const UiProjectCards: React.FC<IProps> = (props) => {
               <h3 className={styles.header}>{title}</h3>
               <div className={styles.description}>{description}</div>
 
-              {links.length > 0 && (
+              {withLinks && links.length > 0 && (
                 <div className={styles.links}>
                   {links.map((link, indexLink) => (
                     <UiAnchor
@@ -99,7 +120,12 @@ const UiProjectCards: React.FC<IProps> = (props) => {
               )}
 
               {withOptions && links.length > 0 && (
-                <UiOptions className={styles.options} data={links} />
+                // label — название карточки: кнопки ⋮ отличаются для скринридера
+                <UiOptions
+                  className={styles.options}
+                  data={links}
+                  label={title}
+                />
               )}
             </div>
           </div>

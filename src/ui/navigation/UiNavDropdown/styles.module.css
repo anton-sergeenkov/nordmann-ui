@@ -33,7 +33,7 @@ DROPDOWN
 
 /* Текущая страница (type="routes") */
 .item[aria-current="page"] {
-  color: var(--color-violet-blue-light);
+  color: var(--color-accent);
 }
 
 /* Иконка слева: 1.2em — высота строки пункта, цвет — как у текста */

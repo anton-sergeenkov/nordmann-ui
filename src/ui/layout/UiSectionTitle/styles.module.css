@@ -15,7 +15,7 @@
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-violet-blue-light);
+  color: var(--color-accent);
 }
 
 .title {
@@ -42,14 +42,14 @@
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  color: var(--color-violet-blue-light);
+  color: var(--color-accent);
   text-decoration: none;
 }
 .action:hover .actionIcon {
   transform: translateX(3px);
 }
 .action:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: 4px;
 }

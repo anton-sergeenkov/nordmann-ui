@@ -42,7 +42,7 @@ VARIANT
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--color-violet-blue-light);
+  background-color: var(--color-accent);
 }
 
 /* Белый с мягкой тенью */
@@ -58,7 +58,7 @@ VARIANT
 }
 .variant--white .section {
   font-size: 18px;
-  color: var(--color-violet-blue-light);
+  color: var(--color-accent);
 }
 
 /***************************************************

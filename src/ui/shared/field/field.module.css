@@ -25,7 +25,7 @@ input, section, error), цвета и размеры — через его пе�
   --input-placeholder-color: var(--color-gray-80);
   --input-section-color: var(--color-gray-80);
   --input-bd: #d1d1d1;
-  --input-bd-focus: var(--color-blue);
+  --input-bd-focus: var(--color-focus);
 }
 .wrapper[data-error] {
   --input-bd: var(--mantine-color-error);

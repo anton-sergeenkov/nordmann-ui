@@ -7,13 +7,25 @@ import styles from "./styles.module.css"
 
 export const options = {
   component: ["h1", "h2", "h3", "p", "span"],
-  theme: ["dark", "gray", "blue-lightblue", "green-blue", "darkblue-violet"],
+  theme: [
+    "dark",
+    "gray",
+    "blue-lightblue",
+    "green-lightgreen",
+    "green-blue",
+    "darkblue-violet",
+  ],
 }
 
 type TComponent = "h1" | "h2" | "h3" | "p" | "span"
 
 type TTheme =
-  "dark" | "gray" | "blue-lightblue" | "green-blue" | "darkblue-violet"
+  | "dark"
+  | "gray"
+  | "blue-lightblue"
+  | "green-lightgreen"
+  | "green-blue"
+  | "darkblue-violet"
 
 // Остальные атрибуты (id, aria-* и т.п.) передаются тегу
 interface IProps extends React.HTMLAttributes<HTMLElement> {

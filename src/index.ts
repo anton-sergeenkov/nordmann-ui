@@ -32,6 +32,7 @@ export { default as UiFooter } from "./ui/layout/UiFooter"
 export { default as UiSectionTitle } from "./ui/layout/UiSectionTitle"
 export { default as UiGradientPanel } from "./ui/layout/UiGradientPanel"
 // Cards
+export { default as UiArticleCards } from "./ui/cards/UiArticleCards"
 export { default as UiChipsCards } from "./ui/cards/UiChipsCards"
 export { default as UiListCards } from "./ui/cards/UiListCards"
 export { default as UiProjectCards } from "./ui/cards/UiProjectCards"
@@ -58,6 +59,7 @@ export { default as UiProfileCard } from "./ui/pages/UiProfileCard"
 export { useMobile } from "./hooks"
 
 // Types
+export type { IUiArticleCardsItem } from "./ui/cards/UiArticleCards"
 export type { IUiProjectCardsItem } from "./ui/cards/UiProjectCards"
 export type { IUiQrCardLink } from "./ui/qr/UiQrCard"
 export type { IUiQrPanelItem } from "./ui/qr/UiQrPanel"

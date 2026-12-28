@@ -20,7 +20,7 @@
   background-color: var(--color-gray-30);
 }
 .link:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -37,5 +37,5 @@
 
 /* Текущая страница */
 .link[aria-current="page"] {
-  color: var(--color-violet-blue-light);
+  color: var(--color-accent);
 }

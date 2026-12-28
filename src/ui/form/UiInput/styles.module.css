@@ -19,6 +19,6 @@ INPUT
   background-color: var(--color-gray-30);
 }
 .clear:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-focus);
   outline-offset: 0;
 }

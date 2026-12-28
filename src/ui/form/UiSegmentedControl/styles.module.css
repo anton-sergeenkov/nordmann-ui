@@ -14,7 +14,7 @@ ROOT
 }
 /* Рамка фокуса — вокруг всего переключателя, а не пункта */
 .root:has(:focus-visible) {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -36,7 +36,7 @@ ITEM
   outline: none;
 }
 .label:hover {
-  color: var(--color-violet-blue-light);
+  color: var(--color-accent);
 }
 
 /* Плашка под выбранным пунктом.

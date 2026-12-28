@@ -46,6 +46,7 @@ THEME
 
 /* Градиент: текст прозрачный, сквозь него виден фон тега */
 .item--blue-lightblue,
+.item--green-lightgreen,
 .item--green-blue,
 .item--darkblue-violet {
   background-clip: text;
@@ -54,6 +55,10 @@ THEME
 }
 .item--blue-lightblue {
   background-image: linear-gradient(to left, #5530ff, #66a6ff);
+}
+/* Читается и на фоне green-yellow */
+.item--green-lightgreen {
+  background-image: linear-gradient(to left, #1f6b3a, #5a8f14);
 }
 .item--green-blue {
   background-image: linear-gradient(to right, #42d392, #66a6ff, #5530ff);
