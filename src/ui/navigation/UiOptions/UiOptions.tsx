@@ -26,17 +26,30 @@ interface IProps {
   theme?: TTheme
   // Название кнопки для скринридера: на самой кнопке только иконка
   label?: string
+  // Открыто ли меню. Без пропа кнопка открывает и закрывает его сама
+  opened?: boolean
+  // Меню открылось или закрылось
+  onChange?: (opened: boolean) => void
   className?: string
 }
 
 // Круглая кнопка ⋮ с меню ссылок. Место кнопки задаётся через className
 const UiOptions: React.FC<IProps> = (props) => {
-  const { data, theme = "light", label = "Options", className } = props
+  const {
+    data,
+    theme = "light",
+    label = "Options",
+    opened,
+    onChange,
+    className,
+  } = props
 
   return (
     // Меню Mantine: закрывается по клику на пункт, клику мимо и Esc,
     // пункты переключаются стрелками
     <Menu
+      opened={opened}
+      onChange={onChange}
       position="bottom-start"
       offset={8}
       classNames={{

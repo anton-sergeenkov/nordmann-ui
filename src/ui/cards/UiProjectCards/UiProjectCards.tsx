@@ -1,3 +1,4 @@
+import { useState } from "react"
 import cn from "classnames"
 import { checkTheme } from "../../../utils"
 import UiAnchor from "../../navigation/UiAnchor"
@@ -69,6 +70,12 @@ const UiProjectCards: React.FC<IProps> = (props) => {
     classNames,
   } = props
 
+  // Номер карточки, у которой открыто меню ⋮
+  const [openedIndex, setOpenedIndex] = useState<number | null>(null)
+
+  const closeOptions = (index: number) =>
+    setOpenedIndex((current) => (current === index ? null : current))
+
   return (
     <div
       className={cn(
@@ -90,6 +97,10 @@ const UiProjectCards: React.FC<IProps> = (props) => {
               classNames?.item,
             )}
             key={index}
+            // Меню закрывается, когда курсор ушёл и с карточки, и с меню.
+            // Меню рендерится в конце body, но для React оно внутри карточки:
+            // при переходе курсора на меню это событие не срабатывает
+            onMouseLeave={() => closeOptions(index)}
           >
             <a
               href={href}
@@ -130,6 +141,10 @@ const UiProjectCards: React.FC<IProps> = (props) => {
                   data={links}
                   theme={themeOptions}
                   label={title}
+                  opened={openedIndex === index}
+                  onChange={(opened) =>
+                    opened ? setOpenedIndex(index) : closeOptions(index)
+                  }
                 />
               )}
             </div>
