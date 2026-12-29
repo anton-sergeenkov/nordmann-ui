@@ -3,7 +3,8 @@ import { CloseButton, MantineProvider, createTheme } from "@mantine/core"
 import { X } from "@phosphor-icons/react"
 
 import { NavigationContext } from "./NavigationContext"
-import type { TUiLinkComponent } from "./NavigationContext"
+import type { TUiLinkComponent, TUiRouterLink } from "./NavigationContext"
+import RouterLink from "./RouterLink"
 
 import styles from "./styles.module.css"
 
@@ -28,8 +29,11 @@ const theme = createTheme({
 })
 
 interface IProps {
-  // Ссылка роутера приложения, например Link из next/link. Нет — обычный <a>
+  // Ссылка роутера приложения с адресом в href, например Link из next/link.
+  // Нет ни её, ни routerLink — обычный <a>
   linkComponent?: TUiLinkComponent
+  // То же для роутера с адресом в to: Link из react-router
+  routerLink?: TUiRouterLink
   // Текущий путь: по нему выделяется активный пункт меню
   pathname?: string | null
   children: React.ReactNode
@@ -38,11 +42,15 @@ interface IProps {
 // Провайдер Mantine с темой nordmann-ui. Без него компоненты пакета не работают:
 // приложение оборачивает в него содержимое корневого layout
 const UiProvider: React.FC<IProps> = (props) => {
-  const { linkComponent = "a", pathname, children } = props
+  const { linkComponent = "a", routerLink, pathname, children } = props
 
   const navigation = useMemo(
-    () => ({ linkComponent, pathname }),
-    [linkComponent, pathname],
+    () => ({
+      linkComponent: routerLink ? RouterLink : linkComponent,
+      routerLink,
+      pathname,
+    }),
+    [linkComponent, routerLink, pathname],
   )
 
   return (

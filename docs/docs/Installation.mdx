@@ -108,10 +108,28 @@ import { DownloadSimple } from "@phosphor-icons/react"
 
 `UiNavMenu`, `UiNavLink`, `UiNavDropdown` с `type="routes"` и ссылка в `UiSectionTitle` ведут на страницы сайта. Роутер приложения передаётся в `UiProvider`:
 
-- `linkComponent` — компонент ссылки, принимает те же пропсы, что и `<a>`. Нет — обычный `<a>`, переход с перезагрузкой страницы
+- `routerLink` — ссылка роутера, которая принимает адрес в `to`: `Link` из React Router
+- `linkComponent` — ссылка роутера, которая принимает адрес в `href`, как `<a>`: `Link` из Next.js. Нет ни её, ни `routerLink` — обычный `<a>`, переход с перезагрузкой страницы
 - `pathname` — текущий путь: по нему выделяется активный пункт меню. Нет — активного пункта нет
 
-В Next.js это клиентский компонент, в который оборачивается содержимое `app/layout.tsx`:
+В React Router — компонент общей части страниц (layout route):
+
+```tsx
+import { Link, Outlet, useLocation } from "react-router"
+import { UiProvider } from "nordmann-ui"
+
+const Layout = () => {
+  const { pathname } = useLocation()
+
+  return (
+    <UiProvider routerLink={Link} pathname={pathname}>
+      <Outlet />
+    </UiProvider>
+  )
+}
+```
+
+В Next.js — клиентский компонент, в который оборачивается содержимое `app/layout.tsx`:
 
 ```tsx
 // components/Providers.tsx
@@ -130,13 +148,7 @@ const Providers: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 export default Providers
 ```
 
-У `Link` из React Router адрес передаётся в `to`, а не в `href`, поэтому ему нужна обёртка:
-
-```tsx
-const RouterLink = ({ href, ...props }: React.ComponentProps<"a">) => (
-  <Link to={href ?? "/"} {...props} />
-)
-```
+Сами компоненты в обоих случаях получают адрес в `href`:
 
 ```tsx
 <UiNavLink label="Stack" href="/stack" />

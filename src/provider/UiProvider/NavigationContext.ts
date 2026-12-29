@@ -4,8 +4,14 @@ import { createContext, useContext } from "react"
 export type TUiLinkComponent =
   "a" | React.ComponentType<React.ComponentProps<"a"> & { href: string }>
 
+// Ссылка роутера, которая ждёт адрес в to, а не в href: Link из react-router
+export type TUiRouterLink = React.ComponentType<
+  Omit<React.ComponentProps<"a">, "href"> & { to: string }
+>
+
 interface INavigationContext {
   linkComponent: TUiLinkComponent
+  routerLink?: TUiRouterLink
   pathname?: string | null
 }
 

@@ -1,7 +1,7 @@
 {
   "name": "nordmann-ui",
   "private": false,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Ui-Kit for React: components based on Mantine",
   "type": "module",
   "repository": {
